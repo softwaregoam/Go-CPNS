@@ -67,3 +67,16 @@
 - Untuk TIU, rujukan per soal menunjuk rentang latihan topiknya. Untuk soal figural, pola visual disederhanakan menjadi notasi simbol/teks pada website sehingga bukan replika format gambar buku.
 - Untuk TKP, 19 soal adaptasi merujuk ke lima prinsip yang benar-benar tampak di halaman cetak 402–403 (berorientasi pelayanan, kualitas, responsif, tidak diskriminatif, keselamatan kerja) dan/atau soal Pelayanan Publik pada halaman cetak 404–410. Satu soal privasi data (TKP-059) dipindahkan ke pelengkap.
 - Lima tema TKP yang hanya terlihat di daftar isi tidak diberi label adaptasi isi buku. Soal-soalnya ditandai sebagai latihan pelengkap berdasarkan judul tema, sampai scan bab terkait tersedia.
+
+## Dokumen sumber tambahan — Latihan Soal CPNS 2024
+
+Dokumen ini memiliki 49 halaman PDF. Pemetaan kasar yang digunakan untuk soal adaptasi baru:
+
+| Bagian dokumen | Halaman PDF | Jenis materi yang terdeteksi |
+|---|---:|---|
+| Pengantar dan contoh penalaran TIU | 1–5 | Logika, deret, silogisme, perbandingan kuantitatif, analogi |
+| Contoh TWK dan latihan wawasan kebangsaan | 5–16 | Pancasila, UUD 1945, nasionalisme, sejarah, lembaga negara |
+| Latihan verbal/numerik dan penalaran TIU | 17–39 | Analogi, kosakata, hitungan, deret, hubungan kuantitatif, wacana dan data |
+| Latihan TKP | 39–49 | Sikap kerja, integritas, disiplin, layanan, kerja sama, dan kewaspadaan terhadap ajakan kekerasan |
+
+Dokumen tersebut memiliki beberapa nomor soal yang melompat, sebagian opsi atau skor yang tidak lengkap, dan satu contoh perbandingan kuantitatif yang teks/opsinya tidak selaras. Karena itu soal yang diintegrasikan ke aplikasi adalah adaptasi orisinal, bukan salinan teks sumber. Skor TKP untuk set baru disusun khusus untuk latihan Ruang SKD dan tidak diklaim sebagai bobot resmi atau salinan skor dokumen.

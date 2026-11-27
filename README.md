@@ -1,56 +1,56 @@
-# Ruang SKD — CPNS BPK Pemeriksa Ahli Pertama
+# Ruang SKD V3.2 — CPNS BPK Pemeriksa Ahli Pertama
 
-Aplikasi latihan SKD berbasis React + Vite. Siap di-commit ke GitHub dan dideploy ke Vercel.
+Aplikasi latihan SKD berbasis React + Vite, siap di-commit ke GitHub dan dideploy ke Vercel.
 
 ## Isi versi ini
-- **220 soal**: 60 TWK, 70 TIU, 90 TKP.
-- **2 paket CAT lengkap** yang dapat dipilih kapan saja.
-- Masing-masing tryout terdiri dari TWK 30, TIU 35, TKP 45 (total 110 soal).
-- Timer tunggal 100 menit, navigasi maju/mundur/lompat nomor, dan submit otomatis ketika waktu habis.
-- Tidak ada soal yang dipakai ulang antar Tryout 01 dan Tryout 02. Paket dibagi tanpa pengulangan antartryout: masing-masing mendapat 15 soal adaptasi TWK; TIU mendapat 18 dan 17; TKP mendapat 10 dan 9. Sisa kuota dilengkapi dari bank soal pelengkap.
-- Latihan per topik, pembahasan, rincian skor per kategori, dan riwayat di localStorage.
-- Skor TWK/TIU 5 untuk jawaban benar; TKP menggunakan bobot 1–5.
-- Setiap soal mempunyai keterangan dasar sumber: adaptasi rentang scan atau latihan pelengkap; metadata dibedakan dari status sebagai soal asli/soal yang disalin.
+- **333 soal**: 90 TWK, 108 TIU, dan 135 TKP.
+- **3 paket CAT lengkap** yang dapat dipilih kapan saja.
+- Setiap paket terdiri dari TWK 30, TIU 35, dan TKP 45 (total 110 soal).
+- Timer tunggal 100 menit, navigasi maju/mundur/lompat nomor, serta submit otomatis ketika waktu habis.
+- Pembagian paket tidak mengulang ID soal antar-Tryout 01, 02, dan 03.
+- Latihan per topik, pembahasan, rincian skor per kategori, analisis topik, dan riwayat di localStorage.
+- Skor TWK/TIU 5 untuk jawaban benar; TKP dinilai 1–5.
 
-## Inventarisasi dokumen AL FAIZ
-File PDF yang diperiksa berjumlah **420 halaman dokumen PDF**. Nomor halaman cetak pada scan berbeda dari nomor halaman PDF. Sampel yang diperiksa menunjukkan selisih sekitar 8 halaman pada bagian isi (misalnya PDF halaman 420 menampilkan halaman cetak 412).
+## Sumber bank soal
+
+| Sumber/status | TWK | TIU | TKP | Total |
+|---|---:|---:|---:|---:|
+| Adaptasi AL FAIZ yang dapat ditelusuri | 30 | 35 | 19 | 84 |
+| Adaptasi orisinal dari dokumen tambahan “Latihan Soal CPNS 2024” | 30 | 38 | 45 | 113 |
+| Latihan pelengkap orisinal Ruang SKD | 30 | 35 | 71 | 136 |
+| **Total** | **90** | **108** | **135** | **333** |
+
+### 1. Buku AL FAIZ SKD CPNS & KEDINASAN 2026
+
+File PDF yang diperiksa berjumlah **420 halaman dokumen PDF**. Nomor halaman cetak pada scan berbeda dari nomor halaman PDF.
 
 | Bagian | Halaman cetak buku | Halaman dokumen PDF | Keterangan |
 |---|---:|---:|---|
-| Daftar isi | iv–v | 6–7 | Memuat daftar 8 topik TWK, 11 topik TIU, dan 6 topik TKP |
-| TWK | 1–174 | sekitar 9–182 | Delapan tema TWK dari Implementasi Pancasila sampai Kalimat Efektif |
-| TIU | 175–400 | sekitar 183–408 | Sebelas tema TIU, termasuk numerik, verbal, figural, penalaran analitis, dan tabel |
-| TKP | 401–412 yang terlihat | 409–420 | Scan berisi materi dan latihan Pelayanan Publik; pembahasan yang terlihat baru sebagian |
+| Daftar isi | iv–v | 6–7 | 8 topik TWK, 11 topik TIU, 6 topik TKP |
+| TWK | 1–174 | sekitar 9–182 | Delapan tema TWK |
+| TIU | 175–400 | sekitar 183–408 | Sebelas tema TIU |
+| TKP | 401–412 yang terlihat | 409–420 | Bagian yang terbaca berisi materi dan latihan Pelayanan Publik |
 
-**Batas sumber TKP:** daftar isi PDF halaman 7 mencantumkan enam tema TKP: Pelayanan Publik, Profesionalisme, Jejaring Kerja, Teknologi Informasi dan Komunikasi, Sosial Budaya, serta Anti Radikalisme. Namun scan dokumen berakhir pada PDF halaman 420/halaman cetak 412, di bagian Pelayanan Publik. Karena itu, lima bab TKP lainnya belum tersedia sebagai isi bab dalam file yang diperiksa.
+**Batas sumber TKP AL FAIZ:** daftar isi memuat enam tema TKP: Pelayanan Publik, Profesionalisme, Jejaring Kerja, Teknologi Informasi dan Komunikasi, Sosial Budaya, serta Anti Radikalisme. Namun scan yang tersedia berakhir pada PDF halaman 420/halaman cetak 412, di bagian Pelayanan Publik. Lima tema TKP lainnya belum tersedia sebagai isi bab pada scan ini. Karena itu, soal untuk tema tersebut tetap berstatus pelengkap dan tidak diklaim sebagai adaptasi AL FAIZ.
 
-## Peta bagian TIU berdasarkan sampel halaman dan nomor cetak
+Rincian audit atas 85 kandidat awal tersedia pada `QUESTION_SOURCE_AUDIT.md` dan `question-source-audit.csv`. Hasil audit menetapkan 84 soal sebagai adaptasi yang dapat ditelusuri dan memindahkan satu soal ke pelengkap. Setiap soal adaptasi AL FAIZ memiliki topik sumber, rentang halaman PDF, halaman cetak, dan alasan adaptasi.
 
-Nomor di bawah merupakan peta kerja perkiraan dari daftar isi dan judul bagian yang terlihat pada sampel scan; gunakan nomor PDF untuk membuka file yang diunggah.
+### 2. Dokumen tambahan “Latihan Soal CPNS 2024”
 
-| Topik TIU | Halaman cetak perkiraan | Halaman PDF perkiraan |
-|---|---:|---:|
-| Pecahan dan Desimal | 182–193 | 190–201 |
-| Hubungan X dan Y | 194–213 | 202–221 |
-| Analogi Kata dan Kalimat | 214–235 | 222–243 |
-| Pola Kalimat | 236–251 | 244–259 |
-| Silogisme | 252–274 | 260–282 |
-| Pola Bilangan | 275–291 | 283–299 |
-| Perbandingan Senilai dan Tak Senilai | 292–308 | 300–316 |
-| Figural 9 Kotak | 309–341 | 317–349 |
-| Figural | 342–361 | 350–369 |
-| Penalaran Analitis | 362–391 | 370–399 |
-| Tabel | 392–400 | 400–408 |
+Dokumen tambahan berjumlah **49 halaman PDF**. Bagian awal menjelaskan komposisi SKD 110 butir dan pembobotan; kelompok TWK ada pada PDF sekitar halaman 5–16, TIU tersebar pada halaman 1–5 dan 17–39, serta TKP pada halaman 39–49.
 
-Peta ini adalah rentang navigasi berdasarkan daftar isi dan halaman sampel, bukan indeks semua halaman yang telah ditranskripsi satu per satu.
+**Perlakuan di Ruang SKD:** 113 soal baru ditulis dengan mengadaptasi kompetensi dan tipe penalaran dari dokumen tersebut. Redaksi soal, skenario, dan pilihan jawaban tidak disalin secara verbatim. Karena tidak ada nomor halaman cetak terpisah yang digunakan, referensi dicatat sebagai `pdfPage`; `printedPage` dikosongkan.
 
-Detail inventaris halaman dan status setiap kelompok materi tersedia pada [SOURCE_INVENTORY.md](./SOURCE_INVENTORY.md).
+**Validasi TKP:** sumber tambahan memiliki penomoran yang melompat, ada butir dengan opsi yang tidak lengkap, dan sejumlah butir TKP tidak mencantumkan skor semua pilihan. Oleh karena itu, bobot 1–5 pada 45 soal adaptasi baru merupakan **bobot latihan yang disusun untuk Ruang SKD**, bukan klaim bahwa bobot tersebut disalin dari sumber atau merupakan skor resmi BKN. Lihat `ADDITIONAL_DOCUMENT_AUDIT.md` untuk ID, kategori, topik, dan halaman PDF yang menjadi acuan.
 
-## Asal bank soal
-- **84 soal adaptasi yang dapat ditelusuri ke bagian isi/latihan yang terbaca (hasil audit dari 85 kandidat awal):** 30 TWK, 35 TIU, dan 19 TKP Pelayanan Publik. Soal ditulis ulang sebagai latihan orisinal; bukan salinan redaksi buku. Referensi PDF dan halaman cetak, topik sumber, dasar, dan alasan adaptasi tersedia per soal di `QUESTION_SOURCE_AUDIT.md`.
-- **136 latihan pelengkap orisinal:** 30 TWK, 35 TIU, dan 71 TKP. Satu soal TKP privasi data dari 85 kandidat awal dipindahkan ke kategori pelengkap karena tidak ditemukan dasar eksplisit pada isi scan. Soal untuk lima tema TKP yang isi babnya belum tersedia juga tetap berstatus pelengkap.
+### Pembagian tryout
 
-Dengan bank sekarang, sistem dapat membuat dua paket CAT 110 soal tanpa pengulangan antarpaket. Paket tambahan baru akan muncul otomatis setelah bank soal ditambah dan jumlah unik di setiap kategori mencukupi. Rumus kapasitas adalah nilai minimum dari `jumlah TWK / 30`, `jumlah TIU / 35`, dan `jumlah TKP / 45` (dibulatkan ke bawah).
+Kapasitas paket dihitung otomatis dari jumlah soal unik per kategori:
+- TWK: 90 soal → 3 paket × 30.
+- TIU: 108 soal → 3 paket × 35, dengan 3 soal tersisa.
+- TKP: 135 soal → 3 paket × 45.
+
+Tiga paket tersedia sebagai Tryout 01, 02, dan 03. Tiap paket memiliki 110 ID soal yang berbeda dari dua paket lain. Urutan dalam tiap paket diacak ketika tryout dimulai. Bila bank soal ditambah, jumlah paket akan mengikuti kuota minimum kategori.
 
 ## Topik latihan
 
@@ -61,26 +61,29 @@ Dengan bank sekarang, sistem dapat membuat dua paket CAT 110 soal tanpa pengulan
 **TKP (6):** Pelayanan Publik; Profesionalisme; Jejaring Kerja; Teknologi Informasi dan Komunikasi; Sosial Budaya; Anti Radikalisme.
 
 ## Menjalankan lokal
+
 ```bash
 npm install
 npm run dev
 ```
 
 ## Validasi bank soal
+
 ```bash
 npm run validate
 ```
-Perintah ini memeriksa jumlah bank, kelengkapan opsi/kunci, metadata sumber untuk soal adaptasi, kuota tryout, dan pengulangan antar paket.
+
+Skrip validasi memeriksa jumlah soal, ID duplikat, kelengkapan opsi/kunci, bobot TKP 1–5, metadata sumber adaptasi, jumlah soal per paket, dan pengulangan antar-paket.
 
 ## Build produksi
+
 ```bash
 npm run build
 npm run preview
 ```
 
-Catatan verifikasi: bank soal dan pembagian paket telah lolos `npm run validate`. Sintaks JS/JSX diperiksa secara statis. Build Vite belum dapat dijalankan di lingkungan penyusunan karena instalasi dependensi npm timeout; jalankan perintah build setelah `npm install` berhasil di komputer atau pipeline Vercel.
-
 ## Deploy ke Vercel
+
 1. Ekstrak ZIP.
 2. Commit dan push isi folder `skd-cpns-website` ke repository GitHub.
 3. Import repository di Vercel.
@@ -89,6 +92,10 @@ Catatan verifikasi: bank soal dan pembagian paket telah lolos `npm run validate`
 
 `vercel.json` mengarahkan route SPA ke `index.html`.
 
+## File audit
 
-## Audit sumber per soal
-Lihat `SOURCE_INVENTORY.md` untuk peta bab dan rentang halaman dari daftar isi, serta `QUESTION_SOURCE_AUDIT.md` untuk audit 85 kandidat soal yang sebelumnya berlabel adaptasi. Metadata soal di `src/questions.js` menyimpan `sourceTopic`, `pdfPages`, `printedPages`, dan `rationale`. Dua soal TIU yang menguji implikasi/modus ponens telah dipindahkan ke topik Silogisme. Satu soal TKP privasi data dipindahkan ke latihan pelengkap karena tidak ditemukan dasar eksplisit pada scan.
+- `SOURCE_INVENTORY.md` — peta cakupan dan lokasi bab AL FAIZ.
+- `QUESTION_SOURCE_AUDIT.md` dan `question-source-audit.csv` — audit kandidat adaptasi AL FAIZ.
+- `ADDITIONAL_DOCUMENT_AUDIT.md` — ringkasan audit 113 adaptasi orisinal dari dokumen tambahan.
+- `additional-document-audit.csv` dan `additional-document-audit.json` — data audit per butir untuk spreadsheet atau pemrosesan lanjutan.
+- `question-source-audit.json` — data mesin untuk audit AL FAIZ.

@@ -7,7 +7,7 @@ const categoryCounts = Object.fromEntries(categories.map((category) => [
   category,
   questions.filter((question) => question.category === category).length,
 ]));
-const sourceCounts = Object.fromEntries(['scan_adaptation', 'supplement', 'toc_guided_supplement'].map((kind) => [
+const sourceCounts = Object.fromEntries(['scan_adaptation', 'cpns2024_adaptation', 'supplement', 'toc_guided_supplement'].map((kind) => [
   kind,
   questions.filter((question) => question.source?.kind === kind).length,
 ]));
@@ -33,7 +33,12 @@ for (const question of questions) {
   }
   if (question.source?.kind === 'scan_adaptation') {
     if (!question.source.pdfPage || !question.source.printedPage || !question.source.rationale || !question.source.sourceTopic) {
-      errors.push(`${question.id}: metadata adaptasi sumber belum lengkap`);
+      errors.push(`${question.id}: metadata adaptasi AL FAIZ belum lengkap`);
+    }
+  }
+  if (question.source?.kind === 'cpns2024_adaptation') {
+    if (!question.source.pdfPage || !question.source.sourceName || !question.source.rationale || !question.source.sourceTopic) {
+      errors.push(`${question.id}: metadata adaptasi dokumen CPNS 2024 belum lengkap`);
     }
   }
 }
@@ -58,8 +63,8 @@ const seededShuffle = (items, seed) => {
 const getPack = (packageNumber) => categories.flatMap((category, categoryIndex) => {
   const size = sizes[category];
   const all = questions.filter((question) => question.category === category);
-  const adapted = seededShuffle(all.filter((question) => question.source?.kind === 'scan_adaptation'), 20261127 + categoryIndex * 1777);
-  const supplement = seededShuffle(all.filter((question) => question.source?.kind !== 'scan_adaptation'), 20261231 + categoryIndex * 1999);
+  const adapted = seededShuffle(all.filter((question) => ['scan_adaptation', 'cpns2024_adaptation'].includes(question.source?.kind)), 20261127 + categoryIndex * 1777);
+  const supplement = seededShuffle(all.filter((question) => !['scan_adaptation', 'cpns2024_adaptation'].includes(question.source?.kind)), 20261231 + categoryIndex * 1999);
   const adaptedPerPack = Math.min(size, Math.floor(adapted.length / tryoutCount) + (packageNumber <= adapted.length % tryoutCount ? 1 : 0));
   const adaptedStart = (packageNumber - 1) * Math.floor(adapted.length / tryoutCount) + Math.min(packageNumber - 1, adapted.length % tryoutCount);
   const supplementPerPack = size - adaptedPerPack;
@@ -86,7 +91,9 @@ console.log(JSON.stringify({
   totalQuestions: questions.length,
   categoryCounts,
   sourceCounts,
-  auditableAdaptations: sourceCounts.scan_adaptation,
+  alFaizAdaptations: sourceCounts.scan_adaptation,
+  additionalDocumentAdaptations: sourceCounts.cpns2024_adaptation,
+  totalAdaptations: sourceCounts.scan_adaptation + sourceCounts.cpns2024_adaptation,
   supplements: sourceCounts.supplement + sourceCounts.toc_guided_supplement,
   tryoutCount,
   tryoutSizes: packs.map((pack) => pack.length),

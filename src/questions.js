@@ -1,3 +1,5 @@
+import { cpns2024Adaptations } from './latihan-cpns-2024-adaptations.js';
+
 // Bank soal Ruang SKD. Metadata audit sumber per butir ada di akhir file; adaptasi ditulis ulang, bukan salinan redaksi buku.
 // Soal yang tidak memiliki dasar sumber eksplisit atau hanya berpedoman pada judul tema ditandai sebagai latihan pelengkap.
 const make = (id, category, topic, question, options, answer, explanation, difficulty='medium') => ({id,category,topic,question,options,answer,explanation,difficulty});
@@ -251,6 +253,9 @@ withSource(tk('TKP-088',topics.TKP[5],'Seseorang menyampaikan kritik keras terha
 withSource(tk('TKP-089',topics.TKP[5],'Rekan membagikan materi yang memuat ajakan kekerasan dan meminta Anda ikut menyebarkannya. Apa sikap Anda?',[['Menyebarkan karena diminta rekan',1],['Menolak, tidak meneruskan, dan melaporkan konten berbahaya melalui prosedur',5],['Mengedit sedikit lalu menyebarkannya',1],['Mengirim hanya kepada teman dekat',1],['Menyimpan untuk hiburan',1]],'Tidak ikut menyebarkan ajakan kekerasan; gunakan jalur pelaporan yang sesuai.'),{kind:'toc_guided_supplement',label:'Latihan tambahan berdasarkan judul tema TKP',pdfPages:'7 (daftar isi)',printedPages:'v (daftar isi)'}),
 withSource(tk('TKP-090',topics.TKP[5],'Dalam forum daring, peserta mengajak melakukan kekerasan terhadap kelompok lain. Apa tindakan yang tepat?',[['Mendukung ajakan agar diterima kelompok',1],['Menolak ajakan, tidak ikut memprovokasi, dan melaporkan ancaman yang kredibel',5],['Membalas dengan ancaman serupa',1],['Menyebarkan identitas peserta ke publik',1],['Membiarkan ancaman spesifik tanpa tindak lanjut',2]],'Menolak kekerasan dan melakukan pelaporan yang bertanggung jawab membantu menjaga keamanan dan persatuan.'),{kind:'toc_guided_supplement',label:'Latihan tambahan berdasarkan judul tema TKP',pdfPages:'7 (daftar isi)',printedPages:'v (daftar isi)'})
 ];
+// Tambahan adaptasi orisinal dari dokumen sumber kedua.
+questions.push(...cpns2024Adaptations);
+
 // Bedakan soal lama yang merupakan bank latihan pelengkap dengan adaptasi baru yang ditelusuri ke bagian scan.
 questions.forEach(q => {
   if (!q.source) q.source = { kind: 'supplement', label: 'Latihan orisinal pelengkap Ruang SKD; tidak ditautkan ke halaman soal tertentu dalam scan.' };
