@@ -1,28 +1,42 @@
-# Ruang SKD — Latihan CPNS
+# Ruang SKD — CPNS BPK Pemeriksa Ahli Pertama
 
-Website latihan SKD CPNS BPK untuk target formasi Pemeriksa Ahli Pertama (kualifikasi S-1 Sistem Informasi), menggunakan React + Vite. Soal di `src/questions.js` masih contoh demonstrasi dan perlu diganti dengan materi dari scan buku. Identitas formasi pada halaman depan sudah disesuaikan; latihan tetap berfokus pada TWK, TIU, dan TKP.
+Aplikasi latihan SKD berbasis React + Vite. Siap dijalankan lokal dan dideploy ke Vercel.
 
-## Jalankan lokal
-1. Install Node.js versi LTS.
-2. Buka terminal di folder proyek.
-3. Jalankan `npm install`
-4. Jalankan `npm run dev`
+## Fitur
+- Simulasi CAT 110 soal dengan urutan kategori tetap: TWK 30, TIU 35, TKP 45.
+- Timer 100 menit untuk seluruh ujian; timer berjalan terus lintas kategori dan auto-submit saat habis.
+- Navigasi soal maju/mundur dan panel nomor soal; jawaban tersimpan selama sesi.
+- Pengacakan soal di dalam kategori tanpa mengubah urutan TWK → TIU → TKP.
+- Skor TWK/TIU (5 untuk benar) dan TKP (bobot 1–5 per opsi), dengan rincian per kategori.
+- Latihan berdasarkan 25 topik yang tercantum pada daftar isi buku.
+- Pembahasan setiap soal dan riwayat latihan tersimpan di localStorage.
 
-## Build
-`npm run build`
+## Bank soal dan sumber
+Bank saat ini berisi 114 soal latihan orisinal: 30 TWK, 35 TIU, dan 49 TKP. Simulasi CAT mengambil 30 TWK, 35 TIU, dan 45 TKP (110 soal). Pertanyaan disusun ulang secara orisinal berdasarkan cakupan tema dan pola kompetensi yang tercantum dalam *AL FAIZ SKD CPNS & KEDINASAN 2026*. Tidak ada kumpulan soal atau pembahasan buku yang disalin secara verbatim. Kunci dan pembahasan merupakan materi latihan yang perlu ditinjau/ditingkatkan secara berkala.
+
+Cakupan tema mengikuti daftar isi sumber:
+- TWK: Implementasi Pancasila; Implementasi UUD 1945; Nasionalisme; Pilar NKRI; Integritas; Bela Negara; Gagasan Utama; Kalimat Efektif.
+- TIU: Pecahan dan Desimal; Hubungan X dan Y; Analogi Kata dan Kalimat; Pola Kalimat; Silogisme; Pola Bilangan; Perbandingan Senilai dan Tak Senilai; Figural 9 Kotak; Figural; Penalaran Analitis; Tabel.
+- TKP: Pelayanan Publik; Profesionalisme; Jejaring Kerja; Teknologi Informasi dan Komunikasi; Sosial Budaya; Anti Radikalisme.
+
+Catatan: untuk topik figural, latihan saat ini berbentuk deskripsi pola berbasis teks, belum menggunakan gambar visual. Bobot TKP adalah bobot latihan yang ditetapkan pada bank ini, bukan klaim sebagai kunci resmi BKN.
+
+## Menjalankan lokal
+```bash
+npm install
+npm run dev
+```
+
+## Build produksi
+```bash
+npm run build
+npm run preview
+```
 
 ## Deploy ke Vercel
-1. Upload/commit seluruh isi folder ini ke repository GitHub.
-2. Di Vercel pilih **Add New → Project**, lalu impor repository tersebut.
-3. Framework preset: Vite (biasanya terdeteksi otomatis).
-4. Build command: `npm run build`; output directory: `dist`.
-5. Klik Deploy.
+1. Ekstrak ZIP lalu push folder `skd-cpns-website` ke repository GitHub.
+2. Di Vercel pilih **Add New → Project**, lalu import repository tersebut.
+3. Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
+4. Tidak memerlukan environment variables.
 
-## Mengubah soal
-Edit `src/questions.js`. Setiap soal memiliki:
-- `id`, `category` (`TWK`, `TIU`, atau `TKP`)
-- `question`, `options` (array `{ label, text, score? }`)
-- `answer` (label jawaban benar untuk TWK/TIU)
-- `explanation`
-
-Untuk TKP, setiap opsi dapat diberi `score` 1–5. Sesuaikan bobot dan aturan penilaian dengan sumber buku/pedoman yang digunakan. Konten saat ini hanya contoh demonstrasi, bukan soal resmi atau prediksi kelulusan.
+File `vercel.json` sudah menyertakan rewrite SPA agar rute aplikasi kembali ke `index.html`.

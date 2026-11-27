@@ -1,86 +1,36 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { questions } from './questions';
+import { questions, topics } from './questions';
 import './styles.css';
 
-const categories = ['Semua', 'TWK', 'TIU', 'TKP'];
-const duration = 30 * 60;
-
-function App() {
-  const [screen, setScreen] = useState('home');
-  const [category, setCategory] = useState('Semua');
-  const [answers, setAnswers] = useState({});
-  const [index, setIndex] = useState(0);
-  const [seconds, setSeconds] = useState(duration);
-  const [showReview, setShowReview] = useState(false);
-
-  const pool = useMemo(() => category === 'Semua' ? questions : questions.filter(q => q.category === category), [category]);
-  const q = pool[index];
-
-  useEffect(() => {
-    if (screen !== 'quiz') return;
-    const timer = setInterval(() => setSeconds(s => {
-      if (s <= 1) { clearInterval(timer); setScreen('result'); return 0; }
-      return s - 1;
-    }), 1000);
-    return () => clearInterval(timer);
-  }, [screen]);
-
-  const formatTime = n => `${String(Math.floor(n / 60)).padStart(2,'0')}:${String(n % 60).padStart(2,'0')}`;
-  const start = () => { setAnswers({}); setIndex(0); setSeconds(duration); setShowReview(false); setScreen('quiz'); };
-  const choose = label => setAnswers(a => ({...a, [q.id]: label}));
-  const finish = () => setScreen('result');
-
-  const score = pool.reduce((total, item) => {
-    const selected = item.options.find(o => o.label === answers[item.id]);
-    if (item.category === 'TKP') return total + (selected?.score || 0);
-    return total + (answers[item.id] === item.answer ? 5 : 0);
-  }, 0);
-  const maxScore = pool.reduce((total, item) => total + (item.category === 'TKP' ? 5 : 5), 0);
-  const correct = pool.filter(item => item.category !== 'TKP' && answers[item.id] === item.answer).length;
-
-  if (screen === 'home') return <main className="shell">
-    <header className="top"><div className="brand"><span className="brand-mark">R</span> RUANG SKD</div><span className="top-note">BPK · Formasi Pemeriksa Ahli Pertama</span></header>
-    <section className="hero">
-      <div className="eyebrow">PERSIAPAN SELEKSI CPNS</div>
-      <h1>Latihan terarah.<br/><em>Lebih siap menghadapi SKD.</em></h1>
-      <p>Simulasi latihan TWK, TIU, dan TKP dengan timer, hasil otomatis, dan pembahasan. Disiapkan untuk persiapan SKD CPNS BPK.</p>
-      <div className="hero-actions"><button className="primary" onClick={start}>Mulai latihan <span>→</span></button><span className="muted">Soal contoh · Bisa diganti dari file bank soal</span></div>
-      <div className="target-role"><span className="target-kicker">FORMASI PILIHAN</span><strong>Pemeriksa Ahli Pertama</strong><span>BPK · Kualifikasi S-1 Sistem Informasi</span></div>
-    </section>
-    <section className="stats">
-      <article><span className="stat-icon">◎</span><div><b>TWK</b><small>Tes Wawasan Kebangsaan</small></div></article>
-      <article><span className="stat-icon">⌘</span><div><b>TIU</b><small>Tes Intelegensia Umum</small></div></article>
-      <article><span className="stat-icon">✦</span><div><b>TKP</b><small>Tes Karakteristik Pribadi</small></div></article>
-    </section>
-    <section className="how"><div><div className="eyebrow">MULAI DARI SINI</div><h2>Fokus belajar, pantau progres.</h2></div><div className="how-copy">Pilih kategori saat mulai. Kerjakan soal sebelum waktu habis, lalu tinjau hasil dan pembahasan untuk mengetahui bagian yang perlu dilatih.</div></section>
-    <footer>Ruang SKD <span>•</span> Persiapan SKD CPNS BPK · Pemeriksa Ahli Pertama <span>•</span> Soal contoh, bukan soal resmi</footer>
-  </main>;
-
-  if (screen === 'quiz' && q) return <main className="quiz-shell">
-    <header className="quiz-head"><button className="wordmark" onClick={() => setScreen('home')}>← Ruang SKD</button><div className="timer"><span>◷</span> {formatTime(seconds)}</div></header>
-    <div className="progress-track"><div style={{width:`${((index+1)/pool.length)*100}%`}}/></div>
-    <div className="quiz-layout">
-      <section className="question-panel">
-        <div className="question-meta"><span className={`tag ${q.category.toLowerCase()}`}>{q.category}</span><span>Soal {index+1} dari {pool.length}</span></div>
-        <h1>{q.question}</h1>
-        <div className="options">{q.options.map(opt => <button key={opt.label} className={`option ${answers[q.id]===opt.label?'selected':''}`} onClick={() => choose(opt.label)}><span className="option-label">{opt.label}</span><span>{opt.text}</span></button>)}</div>
-        <div className="question-actions"><button className="secondary" disabled={index===0} onClick={() => setIndex(i=>i-1)}>← Sebelumnya</button>{index < pool.length-1 ? <button className="primary" onClick={() => setIndex(i=>i+1)}>Berikutnya →</button> : <button className="primary" onClick={finish}>Selesaikan latihan</button>}</div>
-      </section>
-      <aside className="question-nav"><h3>Navigasi soal</h3><p>{Object.keys(answers).length} dari {pool.length} dijawab</p><div className="number-grid">{pool.map((item,i)=><button key={item.id} className={`${index===i?'current':''} ${answers[item.id]?'answered':''}`} onClick={()=>setIndex(i)}>{i+1}</button>)}</div><div className="legend"><span><i className="current-dot"/>Aktif</span><span><i className="answered-dot"/>Dijawab</span></div><button className="finish-btn" onClick={finish}>Akhiri latihan</button></aside>
-    </div>
-  </main>;
-
-  return <main className="result-shell">
-    <header className="quiz-head"><button className="wordmark" onClick={() => setScreen('home')}>← Ruang SKD</button><span className="top-note">Hasil latihan</span></header>
-    <section className="result-card">
-      <div className="result-symbol">✓</div><div className="eyebrow">LATIHAN SELESAI</div><h1>Bagus, kamu sudah menyelesaikan latihan.</h1>
-      <div className="score">{score}<small> / {maxScore}</small></div><p className="result-sub">Skor latihan contoh · {correct} jawaban benar pada TWK/TIU</p>
-      <div className="result-actions"><button className="primary" onClick={()=>setShowReview(v=>!v)}>{showReview?'Sembunyikan pembahasan':'Lihat pembahasan'}</button><button className="secondary" onClick={start}>Ulangi latihan</button></div>
-    </section>
-    {showReview && <section className="review"><h2>Jawaban dan pembahasan</h2>{pool.map((item,i)=><article key={item.id} className="review-item"><div className="question-meta"><span className={`tag ${item.category.toLowerCase()}`}>{item.category}</span><span>Soal {i+1}</span></div><h3>{item.question}</h3><p><b>Jawaban kamu:</b> {answers[item.id] || 'Belum dijawab'}</p><p><b>Kunci:</b> {item.category==='TKP'?'Penilaian berbobot sesuai opsi':item.answer}</p><p>{item.explanation}</p></article>)}</section>}
-    <footer>Skor ini hanya untuk latihan demonstrasi, bukan hasil resmi seleksi CPNS.</footer>
-  </main>;
+const EXAM_SIZE={TWK:30,TIU:35,TKP:45};
+const EXAM_SECONDS=100*60;
+const STORE='ruang-skd-history-v2';
+const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const readHistory=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}};
+function App(){
+ const [screen,setScreen]=useState('home'); const [mode,setMode]=useState('exam'); const [selectedTopic,setSelectedTopic]=useState(null);
+ const [pool,setPool]=useState([]); const [answers,setAnswers]=useState({}); const [index,setIndex]=useState(0); const [seconds,setSeconds]=useState(EXAM_SECONDS); const [review,setReview]=useState(false); const [history,setHistory]=useState(readHistory); const [startedAt,setStartedAt]=useState(null); const [submitted,setSubmitted]=useState(false);
+ const q=pool[index]; const isExam=mode==='exam';
+ useEffect(()=>{if(screen!=='quiz'||!isExam||submitted)return;const t=setInterval(()=>setSeconds(v=>{if(v<=1){clearInterval(t);setSeconds(0);setSubmitted(true);setScreen('result');return 0;}return v-1;}),1000);return()=>clearInterval(t)},[screen,isExam,submitted]);
+ const startExam=()=>{setSelectedTopic(null);const selected=['TWK','TIU','TKP'].flatMap(cat=>shuffle(questions.filter(q=>q.category===cat)).slice(0,EXAM_SIZE[cat]));setMode('exam');begin(selected)};
+ const startTopic=topic=>{setMode('practice');setSelectedTopic(topic);begin(shuffle(questions.filter(q=>q.topic===topic)));};
+ const begin=items=>{setPool(items);setAnswers({});setIndex(0);setSeconds(EXAM_SECONDS);setReview(false);setSubmitted(false);setStartedAt(Date.now());setScreen('quiz');};
+ const choose=label=>setAnswers(a=>({...a,[q.id]:label}));
+ const scoreOf=item=>{const opt=item.options.find(o=>o.label===answers[item.id]);return item.category==='TKP'?(opt?.score||0):(answers[item.id]===item.answer?5:0)};
+ const total=pool.reduce((s,item)=>s+scoreOf(item),0); const max=pool.length*5;
+ const stats=useMemo(()=>Object.fromEntries(['TWK','TIU','TKP'].map(c=>{const list=pool.filter(q=>q.category===c);return[c,{count:list.length,score:list.reduce((s,q)=>s+scoreOf(q),0),max:list.length*5,correct:list.filter(q=>q.category!=='TKP'&&answers[q.id]===q.answer).length,answered:list.filter(q=>answers[q.id]).length}]})),[pool,answers]);
+ const submit=()=>{if(submitted)return;setSubmitted(true);setScreen('result');};
+ useEffect(()=>{if(screen==='result'&&pool.length&&submitted){const record={id:Date.now(),date:new Date().toISOString(),mode,topic:selectedTopic,count:pool.length,score:total,max,stats:Object.fromEntries(Object.entries(stats).map(([k,v])=>[k,{score:v.score,max:v.max,count:v.count}]))};const next=[record,...readHistory()].slice(0,30);localStorage.setItem(STORE,JSON.stringify(next));setHistory(next);}},[screen,submitted]);
+ const backHome=()=>{setScreen('home');setPool([]);setAnswers({});};
+ if(screen==='home')return <main className="shell"><header className="top"><div className="brand"><span className="brand-mark">R</span> RUANG SKD</div><span className="top-note">Persiapan SKD CPNS · BPK</span></header>
+ <section className="hero"><div className="eyebrow">RUANG LATIHAN SKD</div><h1>Latihan terarah.<br/><em>Siap menghadapi SKD.</em></h1><p>Bank soal latihan orisinal berdasarkan cakupan tema buku AL FAIZ SKD CPNS & KEDINASAN 2026. Pilih latihan per topik atau simulasi CAT penuh.</p><div className="hero-actions"><button className="primary" onClick={startExam}>Mulai Tryout 01 <span>→</span></button><span className="muted">110 soal · 100 menit · TWK, TIU, TKP</span></div><div className="target-role"><span className="target-kicker">TARGET LATIHAN</span><strong>Pemeriksa Ahli Pertama</strong><span>Badan Pemeriksa Keuangan · CPNS</span></div></section>
+ <section className="exam-info"><div><b>30</b><span>TWK</span><small>Tes Wawasan Kebangsaan</small></div><div><b>35</b><span>TIU</span><small>Tes Intelegensia Umum</small></div><div><b>45</b><span>TKP</span><small>Tes Karakteristik Pribadi</small></div><div><b>100</b><span>MENIT</span><small>Satu timer berkelanjutan</small></div></section>
+ <section className="section"><div className="section-head"><div><div className="eyebrow">BELAJAR BERTAHAP</div><h2>Latihan berdasarkan topik</h2></div><span className="muted">{questions.length} soal tersedia</span></div><div className="topic-groups">{Object.entries(topics).map(([cat,list])=><div className="topic-group" key={cat}><div className={`cat-title ${cat.toLowerCase()}`}>{cat}<small>{list.length} topik</small></div><div className="topic-list">{list.map(topic=><button key={topic} className="topic-btn" onClick={()=>startTopic(topic)}><span>{topic}</span><small>{questions.filter(q=>q.topic===topic).length} soal <b>→</b></small></button>)}</div></div>)}</div></section>
+ <section className="section history-section"><div className="section-head"><div><div className="eyebrow">PROGRES BELAJAR</div><h2>Riwayat latihan</h2></div><span className="muted">Tersimpan di perangkat ini</span></div>{history.length===0?<p className="empty">Belum ada riwayat. Selesaikan latihan pertama untuk melihat progres.</p>:<div className="history-list">{history.slice(0,5).map(h=><article key={h.id}><div><b>{h.mode==='exam'?'Tryout CAT':'Latihan topik'}</b><small>{h.topic||'Tryout 01'} · {new Date(h.date).toLocaleString('id-ID')}</small></div><strong>{h.score}<small> / {h.max}</small></strong></article>)}</div>}</section>
+ <footer>Ruang SKD · Materi latihan bukan soal resmi atau bocoran seleksi CPNS.</footer></main>;
+ if(screen==='quiz'&&q)return <main className="quiz-shell"><header className="quiz-head"><button className="wordmark" onClick={backHome}>← Ruang SKD</button><div className="quiz-head-right"><span className="mode-label">{isExam?'TRYOUT 01 · CAT':'LATIHAN TOPIK'}</span>{isExam&&<div className={`timer ${seconds<300?'urgent':''}`}>◷ {fmt(seconds)}</div>}</div></header><div className="progress-track"><div style={{width:`${(index+1)/pool.length*100}%`}}/></div><div className="quiz-layout"><section className="question-panel"><div className="question-meta"><span className={`tag ${q.category.toLowerCase()}`}>{q.category}</span><span>{q.topic}</span><span className="push">Soal {index+1} dari {pool.length}</span></div><h1>{q.question}</h1><div className="options">{q.options.map(o=><button key={o.label} className={`option ${answers[q.id]===o.label?'selected':''}`} onClick={()=>choose(o.label)}><span className="option-label">{o.label}</span><span>{o.text}</span></button>)}</div><div className="question-actions"><button className="secondary" disabled={index===0} onClick={()=>setIndex(i=>i-1)}>← Sebelumnya</button>{index<pool.length-1?<button className="primary" onClick={()=>setIndex(i=>i+1)}>Berikutnya →</button>:<button className="primary" onClick={submit}>Selesaikan latihan</button>}</div></section><aside className="question-nav"><h3>Navigasi soal</h3><p>{Object.keys(answers).length} dari {pool.length} dijawab</p><div className="number-grid">{pool.map((item,i)=><button key={item.id} className={`${index===i?'current':''} ${answers[item.id]?'answered':''}`} onClick={()=>setIndex(i)}>{i+1}</button>)}</div><div className="legend"><span><i className="current-dot"/>Aktif</span><span><i className="answered-dot"/>Dijawab</span></div><button className="finish-btn" onClick={submit}>Akhiri latihan</button><p className="nav-note">Jawaban tersimpan otomatis selama sesi ini.</p></aside></div></main>;
+ return <main className="result-shell"><header className="quiz-head"><button className="wordmark" onClick={backHome}>← Ruang SKD</button><span className="top-note">Hasil {isExam?'Tryout 01':'latihan topik'}</span></header><section className="result-card"><div className="result-symbol">✓</div><div className="eyebrow">LATIHAN SELESAI</div><h1>{isExam?'Hasil simulasi CAT':'Hasil latihan topik'}</h1><div className="score">{total}<small> / {max}</small></div><p className="result-sub">{pool.length} soal · {Object.keys(answers).length} dijawab · {pool.length-Object.keys(answers).length} belum dijawab</p><div className="result-actions"><button className="primary" onClick={()=>setReview(v=>!v)}>{review?'Tutup pembahasan':'Tinjau jawaban'}</button><button className="secondary" onClick={backHome}>Kembali ke beranda</button></div></section><section className="breakdown"><h2>Rincian nilai per kategori</h2><div className="breakdown-grid">{['TWK','TIU','TKP'].map(c=><article key={c}><span className={`tag ${c.toLowerCase()}`}>{c}</span><b>{stats[c].score}<small> / {stats[c].max}</small></b><div className="mini-track"><i style={{width:`${stats[c].max?stats[c].score/stats[c].max*100:0}%`}}/></div><small>{stats[c].count} soal · {stats[c].answered} dijawab{c!=='TKP'?` · ${stats[c].correct} benar`:''}</small></article>)}</div></section>{review&&<section className="review"><h2>Pembahasan soal</h2>{pool.map((item,i)=>{const chosen=item.options.find(o=>o.label===answers[item.id]);return <article key={item.id} className="review-item"><div className="question-meta"><span className={`tag ${item.category.toLowerCase()}`}>{item.category}</span><span>{item.topic}</span><span className="push">Soal {i+1}</span></div><h3>{item.question}</h3><p><b>Jawaban Anda:</b> {chosen?`${chosen.label}. ${chosen.text}`:'Belum dijawab'}</p>{item.category==='TKP'?<p><b>Skor pilihan:</b> {chosen?.score??0} dari 5</p>:<p><b>Kunci:</b> {item.answer}</p>}<p className="explanation">{item.explanation}</p></article>})}</section>}<footer>Skor Ruang SKD adalah alat evaluasi belajar, bukan prediksi atau hasil resmi seleksi CPNS.</footer></main>;
 }
-
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<App/>);
